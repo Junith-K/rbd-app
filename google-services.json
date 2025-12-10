@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "396748051919",
+    "project_id": "firstfirebase-48a53",
+    "storage_bucket": "firstfirebase-48a53.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:396748051919:android:98398b7002c3069039eeba",
+        "android_client_info": {
+          "package_name": "com.rbd.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmcgGOabEiXrX-zjCR0VJo1QcqmEQLicU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
