@@ -52,10 +52,7 @@ export const SettingsScreen: React.FC = () => {
 
   const handleTestNotification = async () => {
     try {
-      // Play the sound first
-      await playRespawnSound();
-      
-      // Then send the notification
+      // Send the notification (channel will handle sound)
       await Notifications.scheduleNotificationAsync({
         content: {
           title: 'Return By Death!',

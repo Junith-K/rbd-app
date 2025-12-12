@@ -105,6 +105,7 @@ export const HomeScreen: React.FC = () => {
           renderItem={({ item }) => <FriendCard friend={item} />}
           numColumns={1}
           contentContainerStyle={styles.list}
+          extraData={friends}
           refreshControl={
             <RefreshControl
               refreshing={refreshing || isLoading}

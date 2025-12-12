@@ -1,8 +1,9 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 
-// Read API URL from environment variable or use localhost as fallback
-const API_URL = process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:8080/api';
+// Read API URL from expo-constants (works in native builds) or env variable
+const API_URL = Constants.expoConfig?.extra?.apiBaseUrl || process.env.EXPO_PUBLIC_API_BASE_URL || 'http://localhost:8080/api';
 
 // Create axios instance with base configuration
 const api = axios.create({
