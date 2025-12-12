@@ -2,7 +2,6 @@ import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import { Platform } from 'react-native';
 import { NOTIFICATION_CHANNEL_ID, NOTIFICATION_CHANNEL_NAME } from '../utils/constants';
-import { playRespawnSound } from './sound';
 
 /**
  * Configure notification handler behavior

@@ -7,11 +7,9 @@ import {
   Alert,
   Switch,
 } from 'react-native';
-import * as Notifications from 'expo-notifications';
 import { useAuth } from '../context/AuthContext';
 import { useFriends } from '../context/FriendsContext';
 import { COLORS } from '../utils/constants';
-import { playRespawnSound } from '../services/sound';
 
 export const SettingsScreen: React.FC = () => {
   const { user, logout } = useAuth();
@@ -50,28 +48,6 @@ export const SettingsScreen: React.FC = () => {
     );
   };
 
-  const handleTestNotification = async () => {
-    try {
-      // Send the notification (channel will handle sound)
-      await Notifications.scheduleNotificationAsync({
-        content: {
-          title: 'Return By Death!',
-          body: 'Test notification - This is how friends trigger you!',
-          data: {
-            type: 'respawn_trigger',
-            senderId: 'test',
-            senderUsername: 'Test User',
-          },
-        },
-        trigger: null, // Send immediately
-      });
-      Alert.alert('Success', 'Test notification sent!');
-    } catch (error) {
-      Alert.alert('Error', 'Failed to send test notification');
-      console.error('Test notification error:', error);
-    }
-  };
-
   return (
     <View style={styles.container}>
       <View style={styles.section}>
@@ -95,15 +71,6 @@ export const SettingsScreen: React.FC = () => {
         </View>
         <Text style={styles.helperText}>
           When enabled, you won't receive any notifications from friends
-        </Text>
-        
-        <View style={styles.divider} />
-        
-        <TouchableOpacity style={styles.testButton} onPress={handleTestNotification}>
-          <Text style={styles.testButtonText}>🔔 Test Notification</Text>
-        </TouchableOpacity>
-        <Text style={styles.helperText}>
-          Send a test notification to yourself
         </Text>
       </View>
 
@@ -164,23 +131,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.disabled,
     marginTop: 8,
-  },
-  divider: {
-    height: 1,
-    backgroundColor: COLORS.border,
-    marginVertical: 16,
-  },
-  testButton: {
-    backgroundColor: COLORS.success,
-    padding: 12,
-    borderRadius: 8,
-    alignItems: 'center',
-    marginTop: 8,
-  },
-  testButtonText: {
-    color: COLORS.primary,
-    fontSize: 16,
-    fontWeight: 'bold',
   },
   logoutButton: {
     backgroundColor: COLORS.error,
