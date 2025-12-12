@@ -71,8 +71,8 @@ export const FriendCard: React.FC<Props> = ({ friend }) => {
         const remaining = getRemainingSeconds(error.availableAt);
         setCooldownSeconds(remaining);
         Alert.alert('Cooldown Active', `Wait ${formatCountdown(remaining)}`);
-      } else if (error.error === 'you_muted_this_friend') {
-        Alert.alert('You Muted Them', `You have ${friend.username} muted. Unmute to trigger.`);
+      } else if (error.error === 'friend_muted_you') {
+        Alert.alert('Friend Muted You', `${friend.username} has muted you. You cannot trigger them.`);
       } else if (error.error === 'user_muted_all') {
         Alert.alert('User Has Muted All', `${friend.username} has muted all notifications`);
       } else if (error.error === 'user_muted') {

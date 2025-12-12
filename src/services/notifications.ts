@@ -46,7 +46,7 @@ export const registerForPushNotifications = async (): Promise<string | null> => 
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync(NOTIFICATION_CHANNEL_ID, {
         name: NOTIFICATION_CHANNEL_NAME,
-        importance: Notifications.AndroidImportance.HIGH, // HIGH instead of MAX - won't wake screen
+        importance: Notifications.AndroidImportance.DEFAULT, // DEFAULT - no floating notification
         vibrationPattern: [0],
         lightColor: '#e94560',
         sound: 'respawn_sound.mp3', // Android plays this when app is killed
