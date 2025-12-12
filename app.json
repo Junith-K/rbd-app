@@ -52,7 +52,7 @@
       "eas": {
         "projectId": "c9735979-a6c1-4ce0-89fc-41c90e04fdfe"
       },
-      "apiBaseUrl": "https://4d67a633230c.ngrok-free.app/api"
+      "apiBaseUrl": "https://rbd-service.onrender.com/api"
     },
     "owner": "juniiii"
   }
