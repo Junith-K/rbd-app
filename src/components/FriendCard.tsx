@@ -53,7 +53,7 @@ export const FriendCard: React.FC<Props> = ({ friend }) => {
   }, [cooldownSeconds]);
 
   const handleTrigger = async () => {
-    if (cooldownSeconds > 0 || friend.isMuted) return;
+    if (cooldownSeconds > 0 || friend.isMutedBy) return;
 
     setIsTriggering(true);
     try {
@@ -145,7 +145,7 @@ export const FriendCard: React.FC<Props> = ({ friend }) => {
     await fetchFriends();
   };
 
-  const isDisabled = cooldownSeconds > 0 || friend.isMuted || isTriggering;
+  const isDisabled = cooldownSeconds > 0 || friend.isMutedBy || isTriggering;
 
   return (
     <TouchableOpacity
@@ -213,7 +213,7 @@ export const FriendCard: React.FC<Props> = ({ friend }) => {
           <ActivityIndicator color={COLORS.text} />
         ) : cooldownSeconds > 0 ? (
           <Text style={styles.triggerText}>{formatCountdown(cooldownSeconds)}</Text>
-        ) : friend.isMuted ? (
+        ) : friend.isMutedBy ? (
           <Text style={styles.triggerText}>MUTED</Text>
         ) : (
           <Text style={styles.triggerText}>TRIGGER</Text>
