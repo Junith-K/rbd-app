@@ -28,6 +28,7 @@ export interface Friend {
   isMuted: boolean; // Have I muted this friend? (red button on my side)
   isMutedBy: boolean; // Has this friend muted me? (disables my trigger button)
   cooldownRemaining: number; // Seconds remaining until can trigger again
+  lastFetchedAt?: number; // Timestamp when data was fetched (for cache busting)
   canTrigger: boolean; // Whether user can trigger notification now
   cooldownMinutes: number; // Cooldown duration in minutes set by current user for this friend
 }

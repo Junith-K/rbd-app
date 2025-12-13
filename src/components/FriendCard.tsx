@@ -32,11 +32,11 @@ export const FriendCard: React.FC<Props> = ({ friend }) => {
   const [isRemoving, setIsRemoving] = useState(false);
   const [showCooldownModal, setShowCooldownModal] = useState(false);
 
-  // Sync cooldown from server data whenever it changes
+  // Sync cooldown from server data whenever friend data is re-fetched
+  // Using lastFetchedAt ensures we always get fresh server data
   useEffect(() => {
-    // Always sync with server data when it updates
     setCooldownSeconds(friend.cooldownRemaining);
-  }, [friend.cooldownRemaining, friend.userId]); // Include userId to ensure new data
+  }, [friend.lastFetchedAt, friend.userId]);
 
   // Countdown timer - only runs when cooldown is active
   useEffect(() => {

@@ -31,7 +31,13 @@ export const FriendsProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setIsLoading(true);
     try {
       const response = await api.get<{ friends: Friend[] }>('/friends');
-      setFriends(response.data.friends || []);
+      const fetchedAt = Date.now();
+      // Add timestamp to each friend to force React to detect changes
+      const friendsWithTimestamp = (response.data.friends || []).map(f => ({
+        ...f,
+        lastFetchedAt: fetchedAt
+      }));
+      setFriends(friendsWithTimestamp);
     } catch (error) {
       console.error('Failed to fetch friends:', error);
       throw error;
